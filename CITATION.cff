@@ -6,6 +6,7 @@ authors:
   - family-names: Wang
     given-names: Yanbo
     email: ybwang@fudan.edu.cn
+doi: "10.5281/zenodo.25629636"
 repository-code: "https://github.com/Yanbo-Wang-SH/caustics-inverse-medium-lean"
 license: Apache-2.0
 version: "1.0.0"

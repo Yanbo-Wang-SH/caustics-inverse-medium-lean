@@ -1,5 +1,7 @@
 # caustics-inverse-medium-lean
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629636.svg)](https://doi.org/10.5281/zenodo.25629636)
+
 Lean 4 + Mathlib formalization accompanying the paper
 
 > **Stability of the inverse medium problem at a single high frequency in the presence of caustics**
@@ -71,6 +73,7 @@ proved in the form needed for the two theorems (see "Differences from the paper"
 * Proposition 4.2 (prop:beam), Lemmas 4.3 (lem:packet), 4.5 (lem:phase), 4.6 (lem:coef),
   4.7 (lem:elip) and 4.11 (lem:exact). The formal proof does not use these statements, so it does
   not check them.
+* Remarks 4.12, 5.4 and 5.5.
 * The numerical example of Section 6.
 
 ## Differences from the paper
@@ -137,7 +140,7 @@ with fewer or weaker hypotheses; the final one is `IM3Main10.lean`.
 ## Citation
 
 If you use this code, please cite the paper (see `CITATION.cff`, or the "Cite this repository"
-button on GitHub).
+button on GitHub). The code is archived on Zenodo: DOI [10.5281/zenodo.25629636](https://doi.org/10.5281/zenodo.25629636) (all versions; v1.0.0: [10.5281/zenodo.25629637](https://doi.org/10.5281/zenodo.25629637)).
 
 ## License
 
