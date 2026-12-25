@@ -1,0 +1,10 @@
+name = "PaperVerify"
+defaultTargets = ["PaperVerify"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "PaperVerify"

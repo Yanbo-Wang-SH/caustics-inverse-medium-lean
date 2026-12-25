@@ -1,0 +1,20 @@
+{
+  "title": "caustics-inverse-medium-lean: Lean 4 formalization of \"Stability of the inverse medium problem at a single high frequency in the presence of caustics\"",
+  "upload_type": "software",
+  "description": "Lean 4 + Mathlib formalization of the two theorems (Theorems 2.2 and 5.1) of the paper \"Stability of the inverse medium problem at a single high frequency in the presence of caustics\" by Y. Wang and D. Liao, under the assumption of four published results, which enter as explicit hypotheses. The README lists the hypotheses, the Lean theorem for each formalized statement, the statements that are not formalized and the differences in formulation. No sorry; only the standard axioms propext, Classical.choice, Quot.sound.",
+  "creators": [
+    {
+      "name": "Wang, Yanbo"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "inverse medium problem",
+    "inverse scattering",
+    "stability estimates",
+    "caustics"
+  ]
+}

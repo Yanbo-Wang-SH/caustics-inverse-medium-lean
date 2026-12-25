@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -q "declaration uses" build.log; then echo "found sorry"; exit 1; fi
+
+      - name: Check axioms
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean Axioms.lean 2>&1 | tee axioms.log
+          python3 - <<'PY'
+          import re
+          log = open('axioms.log', encoding='utf-8').read()
+          want = re.findall(r'^#print axioms (\S+)', open('Axioms.lean', encoding='utf-8').read(), re.M)
+          got = dict(re.findall(r"'(\S+)' depends on axioms: \[([^\]]*)\]", log))
+          none = set(re.findall(r"'(\S+)' does not depend on any axioms", log))
+          std = {'propext', 'Classical.choice', 'Quot.sound'}
+          for w in want:
+              assert w in none or (w in got and {a.strip() for a in got[w].split(',')} <= std), w
+          print(len(want), 'theorems: only standard axioms')
+          PY
